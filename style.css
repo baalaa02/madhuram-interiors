@@ -1,0 +1,957 @@
+:root {
+    --primary-dark: #222222;
+    --accent-taupe: #D4BBA6;
+    --background-off-white: #F9F9F9;
+    --footer-grey: #4A4A4A;
+    --text-light-grey: #777777;
+    --white: #fff;
+    --font-family-poppins: 'Poppins', sans-serif;
+    --font-family-playfair: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-poppins);
+    background-color: var(--background-off-white);
+    color: var(--primary-dark);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-family-playfair); /* Changed */
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: var(--text-light-grey);
+}
+
+
+/* Header & Navigation */
+header {
+    background-color: var(--white);
+    padding: 0.1rem 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out; /* Add this line for smooth animation */
+}
+
+.header-hidden {
+    transform: translateY(-100%);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    font-family: var(--font-family-playfair); 
+}
+
+.logo img {
+    height: 80px;
+}
+
+.whatsapp-cta {
+    display: none;
+    background-color:#514427;
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.whatsapp-cta i {
+    margin-right: 8px;
+}
+
+.whatsapp-cta:hover {
+    background-color: #413720;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #514427;;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-dark);
+}
+
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('my-hero-image.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+    color: var(--white);
+    padding: 0 2rem 20vh;
+}
+
+.hero-content h1 {
+    font-size: 4.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-family: var(--font-family-playfair); /* Changes the font to match headings */
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Adds a soft shadow effect */
+}
+
+.hero-quote {
+    font-size: 1.6rem;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: var(--font-family-playfair);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); /* Adds a soft shadow effect */
+
+}
+
+
+/* Services Section */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.service-item {
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.service-item-content {
+    text-align: center;
+}
+
+.service-item i {
+    font-size: 3rem;
+    color: var(--accent-taupe);
+    margin-bottom: 1rem;
+    transition: color 0.3s ease;
+}
+
+.service-item h3 {
+    font-size: 1.25rem;
+    color: var(--primary-dark);
+    font-weight: 600;
+    margin-bottom: 0;
+    transition: color 0.3s ease;
+}
+
+.service-item p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-light-grey);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease;
+}
+
+/* This makes the effect work for BOTH hover on desktop AND a click/touch on mobile */
+.service-item:hover,
+.service-item.active {
+    background-color: var(--white);
+    border-color: #f0f0f0;
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+}
+
+.service-item:hover p,
+.service-item.active p {
+    opacity: 1;
+    max-height: 310px;
+    margin-top: 1rem;
+}
+
+/* --- Portfolio Automatic Slideshow Styles --- */
+.portfolio-section {
+    background-color: var(--background-off-white);
+}
+
+.portfolio-header .gallery-title {
+    font-family: var(--font-family-playfair);
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-header .gallery-tagline {
+    font-family: var(--font-family-poppins);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-light-grey);
+    margin-top: 0;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    background-color: transparent;
+    color: var(--primary-dark);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-taupe);
+    transition: width 0.3s ease;
+}
+
+.filter-btn:hover::after,
+.filter-btn.active::after {
+    width: 70%;
+}
+
+.filter-btn:hover {
+    color: var(--accent-taupe);
+}
+
+.filter-btn.active {
+    color: var(--accent-taupe);
+    font-weight: 700;
+}
+
+.portfolio-category-slider {
+    display: none;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.portfolio-category-slider.active {
+    display: block;
+}
+
+.main-image-container {
+    width: 100%;
+    height: 600px;
+    background-color: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+}
+
+.slider-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.slider-arrow.prev {
+    left: -60px;
+}
+
+.slider-arrow.next {
+    right: -60px;
+}
+
+
+/* --- End of Portfolio Styles --- */
+
+
+/* About Us Section */
+.about-us-section {
+    
+}
+
+.about-container {
+    display: flex;
+    gap: 3rem;
+}
+
+.about-text { 
+    flex: 1; 
+}
+
+.about-text h3 { 
+    font-size: 2.2rem; 
+    color: var(--primary-dark); 
+    margin-bottom: 1rem; 
+    font-family: var(--font-family-playfair);
+}
+
+.about-text h4 {
+    font-size: 1.2rem;
+    color: var(--text-light-grey);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.about-text p { 
+    line-height: 1.8;
+    color: var(--text-light-grey);
+    margin-bottom: 1.5rem; /* This adds a space after each paragraph */
+}
+/* --- Ethos Section Slideshow --- */
+.about-image { 
+    flex: 1; 
+    position: relative;
+    border-radius: 10px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    overflow: hidden;
+}
+
+.ethos-slide { 
+    width: 100%; 
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation: ethosFade 24s infinite; /* UPDATED: 24s for 8 images (8 * 3s) */
+}
+
+/* Stagger the animation for each image */
+.ethos-slide:nth-child(1) { animation-delay: 0s; }
+.ethos-slide:nth-child(2) { animation-delay: 3s; }
+.ethos-slide:nth-child(3) { animation-delay: 6s; }
+.ethos-slide:nth-child(4) { animation-delay: 9s; }
+.ethos-slide:nth-child(5) { animation-delay: 12s; }
+.ethos-slide:nth-child(6) { animation-delay: 15s; }
+/* ADDED these two new rules */
+.ethos-slide:nth-child(7) { animation-delay: 18s; }
+.ethos-slide:nth-child(8) { animation-delay: 21s; }
+
+
+/* Keyframe animation for the fade effect (CORRECTED for 8 images) */
+@keyframes ethosFade {
+    0% { opacity: 0; }
+    3% { opacity: 1; }      /* Fade in */
+    12.5% { opacity: 1; }   /* Hold until the end of the slot (100% / 8) */
+    15.5% { opacity: 0; }   /* Fade out */
+    100% { opacity: 0; }
+}
+/* Why Choose Us Section */
+.why-choose-us-section {
+    background-color: var(--background-off-white);
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.reason {
+    text-align: center;
+    padding: 1rem;
+}
+
+.reason i {
+    font-size: 3rem;
+    color: var(--accent-taupe);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.reason h3 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.reason p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-light-grey);
+}
+
+
+/* Testimonials Section */
+.testimonials-section {
+    background-color: var(--background-off-white);
+}
+
+.testimonial-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    background-color: var(--white);
+    padding: 3rem 4rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testimonial-slide {
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    position: absolute;
+    transition: opacity 0.6s ease-in-out;
+    visibility: hidden;
+}
+
+.testimonial-slide.active {
+    opacity: 1;
+    position: relative;
+    visibility: visible;
+}
+
+.testimonial-wrapper::before {
+    content: '\201C';
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-size: 6rem;
+    font-family: serif;
+    color: var(--accent-taupe);
+    opacity: 0.2;
+    z-index: 1;
+}
+
+.testimonial-slide .quote {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--text-light-grey);
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.client-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.client-info img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem; /* Space between image and text */
+}
+
+.client-details {
+    text-align: left; /* Aligns the name and location to the left */
+}
+.client-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+}
+
+.client-location {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.testimonial-nav {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.testimonial-nav .prev,
+.testimonial-nav .next {
+    background: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    color: var(--primary-dark);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.testimonial-nav .prev:hover,
+.testimonial-nav .next:hover {
+    background-color: var(--accent-taupe);
+    color: var(--white);
+    border-color: var(--accent-taupe);
+}
+
+
+/* Footer */
+footer {
+    background-color: var(--footer-grey);
+    color: #ccc;
+    padding-top: 3rem;
+    scroll-margin-top: 80px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-column h4 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.footer-column h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 40px;
+    height: 2px;
+    background-color: var(--accent-taupe);
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-column ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: var(--white);
+    padding-left: 5px;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start; 
+}
+
+.contact-list i {
+    color: var(--accent-taupe);
+    margin-right: 10px;
+    margin-top: 4px;
+}
+/* Fix for DESKTOP map icon spacing */
+#address-item i.fa-map-marker-alt {
+    margin-right: 20px !important;
+}
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    border-top: 1px solid #5a5a5a;
+}
+
+
+/* In style.css, at the very bottom */
+
+/* ================================================ */
+/* ==   COMPLETE & FINAL MOBILE VIEW FIX         == */
+/* ================================================ */
+
+@media (max-width: 768px) {
+    /* --- FIX 1: Body & Layout --- */
+    /* Prevents horizontal movement without breaking swipe gestures */
+    html, body {
+        width: 100%;
+        /* overflow-x: hidden; IS REMOVED as it causes swipe issues */
+    }
+
+    /* --- FIX 2: Permanent & Larger Header --- */
+    header {
+        /* This forces the header to always be visible, overriding the JS */
+        transform: translateY(0) !important;
+    }
+    .logo img {
+        height: 48px; /* Increased from 65px */
+    }
+/* ADD THIS NEW RULE to adjust the icon spacing */
+    .contact-list i {
+        margin-right: 5px; /* Reduced from 10px to pull it closer to the text */
+    }
+    /* --- ALL OTHER MOBILE STYLES (Consolidated) --- */
+    .nav-links {
+        display: none;
+    }
+    .whatsapp-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .hero-content h1 {
+        font-size: 3.2rem;
+    }
+    .hero-quote {
+        font-size: 1.4rem;
+    }
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    #services .section-header h2 {
+        font-size: 1.8rem;
+    }
+/* In style.css, inside the @media (max-width: 768px) block */
+
+/* Replace your old .service-grid rule with this entire block */
+
+/* 1. Change to a single-column layout */
+.service-grid {
+    grid-template-columns: 1fr; /* This creates the single column */
+    justify-content: center;
+    gap: 2.5rem; /* Increased vertical space between items */
+}
+
+/* 2. Make the description text always visible */
+.service-item p {
+    opacity: 1;
+    max-height: 200px; /* Ensures text is not hidden */
+    margin-top: 0.5rem;
+    padding: 0 1rem; /* Adds some side padding to prevent text from touching the edges */
+}
+
+/* 3. Remove the box styles and hover/touch effects */
+.service-item, .service-item:hover, .service-item.active {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+    .portfolio-header .gallery-title {
+        font-size: 2.2rem;
+        white-space: normal;
+    }
+    .portfolio-category-slider,
+    .testimonial-wrapper {
+        max-width: 100%;
+    }
+    .slider-arrow {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+    .slider-arrow.prev { left: 5px; }
+    .slider-arrow.next { right: 5px; }
+    .about-container { flex-direction: column; }
+    .about-image { display: none; }
+    .testimonial-slide .quote { font-size: 1.1rem; }
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-column h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .contact-list li {
+        justify-content: center;
+    }
+}
+/* ADD THIS - It targets ONLY the map icon */
+.contact-list li i.fa-map-marker-alt {
+    margin-right: 5px !important;
+}
+/* --- FIX 3: Gallery Close Button & Swipe Gesture --- */
+.lg-outer {
+    /* This prevents the swipe gesture from closing the whole website */
+    overscroll-behavior-x: contain;
+}
+.lg-toolbar {
+    background-color: rgba(0, 0, 0, 0.5);
+    height: 48px;
+}
+.lg-close {
+    width: 48px;
+    height: 48px;
+    background-color: #c1a891;
+    color: white !important; /* Force color */
+    font-size: 28px;
+    border: none;
+    cursor: pointer;
+    opacity: 1 !important; /* Force visibility */
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: center;
+    line-height: 48px;
+}
+.lg-close::after {
+    content: '\00d7'; /* The '×' symbol */
+}
+/* Add this to control section spacing */
+#about-us {
+    padding-bottom: 1rem; /* Reduces space below "Design Ethos" */
+}
+
+#services {
+    padding-top: 2rem;    /* Reduces space above "Services" */
+    padding-bottom: 0;   /* Removes space below "Services" */
+}
+
+#portfolio {
+    padding-top: 2rem;    /* Reduces space above "Design Diaries" */
+}
+/* ================================================ */
+/* ==   FIX: ADD VISIBLE CLOSE BUTTON TO GALLERY   == */
+/* ================================================ */
+
+/* Targets the toolbar at the top of the gallery */
+.lg-toolbar {
+    background-color: rgba(0, 0, 0, 0.5); /* Adds a semi-transparent background for visibility */
+    height: 48px;
+}
+
+/* Styles the close button itself */
+.lg-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+    background-color: #c1a891; /* Uses your theme's accent color */
+    color: white;
+    font-size: 28px;
+    border: none;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+/* Makes the 'X' icon visible inside the button */
+.lg-close::after {
+    content: '\00d7'; /* This is the HTML entity for the '×' multiplication sign */
+}
+
+/* Adds a hover effect for desktop users */
+.lg-close:hover {
+    opacity: 1;
+}
+/* ======================================================= */
+/* ==   FINAL FIX: MOBILE GALLERY CLOSE BUTTON & SWIPE  == */
+/* ======================================================= */
+
+/* This targets the gallery container and PREVENTS the "swipe to go back" browser action */
+.lg-outer {
+    overscroll-behavior-x: contain;
+}
+/* In style.css, inside the @media (max-width: 768px) block */
+
+/* 1. Make the header fixed to the top of the screen */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* 2. Add padding to the main content to push it down below the new fixed header */
+main {
+    padding-top: 70px; /* Adjust this value to match your header's height */
+}
+/* This section forces the CLOSE button to be visible and functional */
+.lg-toolbar .lg-close {
+    opacity: 1 !important;
+    background-color: #514427 !important; /* Using your new brand color */
+    color: white !important;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.lg-toolbar .lg-close::after {
+    content: '\00d7' !important; /* The '×' symbol */
+}
+/* ======================================================= */
+/* ==   MOBILE BURGER MENU & WHATSAPP ICON STYLES       == */
+/* ======================================================= */
+
+/* --- Default state (hidden on desktop) --- */
+.burger-menu, .whatsapp-icon-mobile {
+    display: none;
+}
+
+/* --- Styles applied on mobile screens --- */
+@media (max-width: 768px) {
+    /* Hide the original nav links and "Chat with us" button */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 80%;
+        height: 100vh;
+        background-color: var(--white);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 999; /* Below the header but above content */
+    }
+
+    .nav-links.active {
+        transform: translateX(0);
+    }
+    
+    .whatsapp-cta {
+        display: none; /* Hide the original button on mobile */
+    }
+
+    /* Style and show the new mobile icons */
+    .burger-menu, .whatsapp-icon-mobile {
+        display: block;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.8rem;
+        color: #514427;
+        z-index: 1001; /* Ensure icons are on top */
+    }
+
+    .whatsapp-icon-mobile {
+        margin-right: 1.5rem; /* Space between WhatsApp and Burger icon */
+    }
+
+    /* Position the mobile icons together on the right */
+    nav {
+        position: relative;
+    }
+    nav .whatsapp-icon-mobile {
+        position: absolute;
+        right: 50px; /* Position WhatsApp icon */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    nav .burger-menu {
+        position: absolute;
+        right: 15px; /* Position Burger icon */
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+/* ADD THIS - It uses the ID and is guaranteed to work */
+
+/* ADD THIS - It targets the <a> tag inside your ID'd list item */
+#address-item a {
+    margin-left: -5px; /* This pulls the text 5px to the left */
+}
+@media (max-width: 768px) {
+    /* ... (all your other mobile styles) ... */
+
+    /* This is the REAL FIX:
+      It targets the map icon inside your "address-item"
+      and resets its top margin, pulling it up to align
+      with the first line of text.
+    */
+    #address-item > i.fa-map-marker-alt {
+        margin-top: 0 !important;
+    }
+}
